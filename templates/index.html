@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MNIST Digit Recognizer — ANN vs CNN</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <header>
+      <div class="badge">MNIST · Digit Classification</div>
+      <h1>
+        Draw a Digit<br /><span class="ann">ANN</span> vs
+        <span class="cnn">CNN</span> Prediction
+      </h1>
+      <p class="subtitle">
+        784-input neural net vs convolutional feature extractor
+      </p>
+    </header>
+
+    <div class="main-grid">
+      <div class="canvas-section">
+        <div class="canvas-wrapper">
+          <span class="canvas-label">// Drawing Canvas</span>
+          <canvas id="drawCanvas" width="280" height="280"></canvas>
+          <div class="preview-row">
+            <div class="preview-box">
+              <span class="preview-label">28×28 Preview</span>
+              <canvas
+                id="previewCanvas"
+                class="preview"
+                width="28"
+                height="28"
+              ></canvas>
+            </div>
+            <div class="preview-box">
+              <span class="preview-label">Normalized</span>
+              <canvas
+                id="normCanvas"
+                class="preview"
+                width="28"
+                height="28"
+              ></canvas>
+            </div>
+          </div>
+          <span class="drawing-hint"
+            >Draw a digit (0–9) with your mouse or finger</span
+          >
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-predict" id="predictBtn">▶ Predict</button>
+          <button class="btn-clear" id="clearBtn">✕ Clear</button>
+        </div>
+      </div>
+
+      <div class="results-grid">
+        <div class="result-card ann" id="annCard">
+          <div class="model-tag">ANN Model</div>
+          <div class="digit-display empty" id="annDigit">—</div>
+          <div class="top-pred">
+            <div class="conf-label">CONFIDENCE</div>
+            <div class="top-pred-pct" id="annConfPct"></div>
+          </div>
+          <div class="conf-bar-outer">
+            <div class="conf-bar-inner" id="annBar"></div>
+          </div>
+          <div class="arch-info">
+            Dense(600, relu) → Dense(400) → Dense(200) → Dense(10, softmax)
+          </div>
+          <div class="bars-container" id="annBars"></div>
+        </div>
+
+        <div class="result-card cnn" id="cnnCard">
+          <div class="model-tag">CNN Model</div>
+          <div class="digit-display empty" id="cnnDigit">—</div>
+          <div class="top-pred">
+            <div class="conf-label">CONFIDENCE</div>
+            <div class="top-pred-pct" id="cnnConfPct"></div>
+          </div>
+          <div class="conf-bar-outer">
+            <div class="conf-bar-inner" id="cnnBar"></div>
+          </div>
+          <div class="arch-info">
+            Conv2D(32)→Pool→Conv2D(64)→Pool→Flatten→Dense(128)→Dense(10)
+          </div>
+          <div class="bars-container" id="cnnBars"></div>
+        </div>
+
+        <div class="status-bar" style="grid-column: 1/-1">
+          <div class="status-dot" id="statusDot"></div>
+          <span id="statusText">Draw a digit above, then click Predict</span>
+        </div>
+      </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>
